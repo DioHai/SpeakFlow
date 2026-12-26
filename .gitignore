@@ -1,0 +1,17 @@
+/.venv/
+/audio/
+/models/
+/llama/
+/samples/
+__pycache__/
+*.pyc
+*.log
+*.zip
+*.wav
+*.onnx
+*.gguf
+.env*
+*.key
+*.pem
+.vscode/
+.idea/

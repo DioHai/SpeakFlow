@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpeakFlow · 餐厅点餐</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src 'self' blob:; style-src 'unsafe-inline'; connect-src 'none'">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#173d36;font:15px/1.6 system-ui,'Microsoft Yahei'}main{max-width:1110px;margin:auto;padding:24px}header,.row,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}strong{font-size:23px;letter-spacing:-1px}small,#msg{color:#537069}h1{margin:24px 0 14px;font-size:30px}button,select{font:inherit;color:inherit;border:1px solid #d9e2db;background:white;border-radius:12px;padding:9px 14px;cursor:pointer}button:hover{border-color:#27836c}button:disabled{opacity:.42;cursor:default}.on,.primary{background:#126552;color:white;border-color:transparent}nav button{flex:1;white-space:nowrap}section,aside{background:white;border:1px solid #dfe5dc;border-radius:22px;padding:21px;min-width:0}.grid{display:grid;grid-template-columns:1.75fr 1fr;gap:18px;margin-top:18px}article{background:#133f37;color:#fffbed;padding:26px;border-radius:16px;min-height:240px;margin:16px 0}#role{color:#c4edac;font-weight:bold}h2{font-size:clamp(25px,3vw,36px);line-height:1.25;margin:22px 0 14px}#cn{color:#d2e6db;font-size:18px}#bar{width:100%;accent-color:#19765d;margin:12px 0}#list button{display:block;text-align:left;width:100%;margin:6px 0;border:0;padding:10px 12px}#list .on{background:#e5f3e8;color:#155841}#list small{display:block}#list{max-height:540px;overflow:auto}#record{background:#fff0e9;color:#aa3e27;border-color:#ffded0}hr{border:0;border-top:1px solid #eee;margin:19px 0}#msg{min-height:24px;margin:12px 0 0}footer{margin:16px 0;color:#62746c;font-size:13px}@media(max-width:780px){.grid{grid-template-columns:1fr}main,section,aside{padding:13px}nav{flex-wrap:nowrap;overflow:auto}button,select{padding:9px}article{padding:20px}}
+</style>
+<main>
+<header><strong>◖))) SpeakFlow</strong><small>离线课程　·　美式英语　·　40 句</small></header>
+<h1>餐厅点餐 <small>At the Restaurant</small></h1>
+<nav id="tabs"></nav>
+<div class="grid"><section>
+<div class="row"><button class="primary" id="guide">开始课程</button><b id="clock"></b><button id="reset">从头开始</button></div>
+<progress id="bar" max="1500" value="0"></progress>
+<div id="phase"></div>
+<article><div id="role"></div><h2 id="en" lang="en"></h2><div id="cn"></div></article>
+<div class="row"><button id="prev">上一句</button><button class="primary" id="play">▶ 原音</button><button id="next">下一句</button><button id="loop">↻ 单句循环</button>
+<select id="speed" aria-label="语速"><option>0.7×</option><option>0.8×</option><option selected>1×</option><option>1.2×</option><option>1.5×</option></select></div>
+<hr>
+<div class="row"><button id="record">● 跟读录音</button><button id="mine">听录音</button><button id="compare">原音 → 录音</button><button id="stop">停止</button></div>
+<p id="msg" role="status">点击原音精听，或开始 25 分钟引导课程。</p>
+</section>
+<aside><header><b>本段字幕</b><select id="mode" aria-label="字幕"><option>中英双语</option><option>仅英文</option><option>隐藏字幕</option></select></header><div id="list"></div></aside></div>
+<footer>每段 5 分钟，每轮 8 句。自由选句、循环或录音会暂停引导，点继续课程恢复。示范音为本机 Zira 合成。每句保留最近一次录音，刷新或关闭即清除。建议佩戴耳机。</footer>
+</main><script src="course.js"></script><script src="app.js"></script></html>
