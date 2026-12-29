@@ -8,8 +8,8 @@ def gate(data):
 def load(b):
     return decode_audio(io.BytesIO(b),sampling_rate=16000)
 out=Path('samples/live')
-out.mkdir(exist_ok=True)
-p=subprocess.Popen(['cmd.exe','/d','/c','Start.cmd','--test'],stdout=subprocess.PIPE,text=True,stdin=subprocess.DEVNULL)
+out.mkdir(exist_ok=True, parents=True)
+p=subprocess.Popen(['cmd.exe','/d','/c','Start.cmd','--test'],stdout=subprocess.PIPE,text=True,encoding='utf-8',stdin=subprocess.DEVNULL)
 try:
     for ln in p.stdout:
         print(ln.strip(),flush=True)

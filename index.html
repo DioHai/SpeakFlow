@@ -4,22 +4,88 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src 'self' blob:; style-src 'unsafe-inline'; connect-src 'none'">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#173d36;font:15px/1.6 system-ui,'Microsoft Yahei'}main{max-width:1110px;margin:auto;padding:24px}header,.row,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}strong{font-size:23px;letter-spacing:-1px}small,#msg{color:#537069}h1{margin:24px 0 14px;font-size:30px}button,select{font:inherit;color:inherit;border:1px solid #d9e2db;background:white;border-radius:12px;padding:9px 14px;cursor:pointer}button:hover{border-color:#27836c}button:disabled{opacity:.42;cursor:default}.on,.primary{background:#126552;color:white;border-color:transparent}nav button{flex:1;white-space:nowrap}section,aside{background:white;border:1px solid #dfe5dc;border-radius:22px;padding:21px;min-width:0}.grid{display:grid;grid-template-columns:1.75fr 1fr;gap:18px;margin-top:18px}article{background:#133f37;color:#fffbed;padding:26px;border-radius:16px;min-height:240px;margin:16px 0}#role{color:#c4edac;font-weight:bold}h2{font-size:clamp(25px,3vw,36px);line-height:1.25;margin:22px 0 14px}#cn{color:#d2e6db;font-size:18px}#bar{width:100%;accent-color:#19765d;margin:12px 0}#list button{display:block;text-align:left;width:100%;margin:6px 0;border:0;padding:10px 12px}#list .on{background:#e5f3e8;color:#155841}#list small{display:block}#list{max-height:540px;overflow:auto}#record{background:#fff0e9;color:#aa3e27;border-color:#ffded0}hr{border:0;border-top:1px solid #eee;margin:19px 0}#msg{min-height:24px;margin:12px 0 0}footer{margin:16px 0;color:#62746c;font-size:13px}@media(max-width:780px){.grid{grid-template-columns:1fr}main,section,aside{padding:13px}nav{flex-wrap:nowrap;overflow:auto}button,select{padding:9px}article{padding:20px}}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #19765d;outline-offset:3px}
+details.practice{margin:16px 0}summary{cursor:pointer}details .row,form.row{margin-top:10px}
+input{font:inherit;color:inherit;border:1px solid #bccfc5;border-radius:9px;padding:6px}
+.practice input[type=number]{width:5em}#history{overflow-wrap:anywhere}
+@media(max-width:540px){.row{gap:7px}#typedForm{display:grid;grid-template-columns:minmax(0,1fr) auto}
+header{align-items:flex-start}main{padding:10px}section,aside{padding:14px}article{min-height:200px}#en{overflow-wrap:anywhere}}
+main{--caption-scale:1;overflow-wrap:anywhere}
+main[data-caption="large"]{--caption-scale:1.25}
+main[data-caption="extra"]{--caption-scale:1.5}
+#en{font-size:calc(clamp(25px,3vw,36px)*var(--caption-scale));text-wrap:pretty}
+#cn{font-size:calc(18px*var(--caption-scale))}
+#list{font-size:calc(1rem*var(--caption-scale));scroll-padding:7px}
+#list small{font-size:.9em}
+.reading{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.reading label,.reading button{font-size:14px}
+.reading button,.reading select{padding:6px 10px;border-radius:10px}
+.reading button[aria-pressed=true]{background:#102e29;color:white}
+.shortcuts{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.shortcuts button,.shortcuts a{font-size:14px;padding:6px 12px}
+.shortcuts a{color:#075b49;border:1px solid #a8cabb;border-radius:12px;text-decoration:none;display:flex;align-items:center;gap:6px}
+.shortcuts a:focus-visible{outline:3px solid #19765d;outline-offset:3px}
+.shortcuts a:hover{background:#e5f3e8}
+.shortcuts a[hidden]{display:none}
+.shortcuts small{align-self:center}
+.shortcuts button:hover{color:#005c48;background:#e5f3e8}
+details>summary{scroll-margin:18px}
+button,select,input,textarea,.row>*,header>*{max-width:100%;min-width:0}
+button,select,input:not([type=checkbox]):not([type=radio]){min-height:38px}
+button,select,textarea,input{box-sizing:border-box}
+#list button{overflow-wrap:anywhere}
+button:disabled{opacity:.58}
+main.contrast,main.contrast small,main.contrast #msg,main.contrast footer{color:#02281e}
+main.contrast :is(button,select,input,textarea,section,aside){border:2px solid #14382f}
+main.contrast article{background:#00231e;color:white}
+main.contrast article :is(#cn,#role){color:white}
+main.contrast :is(.primary,.on),main.contrast #list .on{background:#002b24;color:white}
+main.contrast #list .on small{color:white}
+main.contrast #record{background:#fff;color:#701c00;border-color:#701c00}
+main.contrast button:disabled{opacity:.68;border-style:dashed}
+main.contrast :focus-visible{outline:3px solid #9a4300;outline-offset:2px}
+@media(max-width:780px){
+ #tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr));gap:6px;overflow:visible}
+ #tabs button{padding:8px 4px;white-space:normal;font-size:14px}
+ .reading{gap:6px}.reading select,.reading button{padding:6px 8px}
+ #list{max-height:52vh}h1{font-size:26px;margin:14px 0 8px}
+}
+@media(forced-colors:active){
+ .on,[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-4px}
+ button:disabled{opacity:1}
+}
 </style>
 <main>
-<header><strong>◖))) SpeakFlow</strong><small>离线课程　·　美式英语　·　40 句</small></header>
+<header><strong>◖))) SpeakFlow</strong>
+<div class="reading"><label>字幕字号 <select id="captionSize"><option value="normal">标准</option><option value="large">大</option><option value="extra">特大</option></select></label>
+<button type="button" id="contrast" aria-pressed="false">高对比度</button></div></header>
 <h1>餐厅点餐 <small>At the Restaurant</small></h1>
-<nav id="tabs"></nav>
+<small>美式英语　·　40 句　·　25 分钟</small>
+<div class="shortcuts" id="shortcuts" role="group" aria-label="练习工具">
+<a id="hotelLink" href="hotel.html">酒店入住 · 8 分钟 ↗</a>
+</div>
+<nav id="tabs" aria-label="选择点餐场景"></nav>
 <div class="grid"><section>
 <div class="row"><button class="primary" id="guide">开始课程</button><b id="clock"></b><button id="reset">从头开始</button></div>
-<progress id="bar" max="1500" value="0"></progress>
+<progress id="bar" aria-label="引导课程进度" max="1500" value="0"></progress>
+<small id="guidedTime">本页引导学习 0 秒</small>
 <div id="phase"></div>
-<article><div id="role"></div><h2 id="en" lang="en"></h2><div id="cn"></div></article>
+<article aria-live="polite" aria-atomic="true"><div id="role"></div><h2 id="en" lang="en"></h2><div id="cn"></div></article>
 <div class="row"><button id="prev">上一句</button><button class="primary" id="play">▶ 原音</button><button id="next">下一句</button><button id="loop">↻ 单句循环</button>
 <select id="speed" aria-label="语速"><option>0.7×</option><option>0.8×</option><option selected>1×</option><option>1.2×</option><option>1.5×</option></select></div>
+<details class="practice"><summary>循环范围、次数与间隔</summary>
+<div class="row"><label>起句 <input type="number" min="1" max="40" id="fromLine" placeholder="当前"></label>
+<label>末句 <input type="number" min="1" max="40" id="toLine" placeholder="同起句"></label>
+<label>遍数 <select id="repeats"><option value="0">不限</option><option>1</option><option>2</option><option>3</option><option>5</option></select></label>
+<label>句间停顿 <select id="pauseMs"><option value="0">无</option><option value="800">0.8 秒</option><option value="1500">1.5 秒</option><option value="3000">3 秒</option></select></label>
+<button id="rangePlay">按范围练习</button><button id="normalSpeed">原速听一次</button></div>
+<small>留空从当前句开始。空格播放或停止，左右键切句，Esc 停止。输入框和对话控件保留原有按键。</small></details>
 <hr>
 <div class="row"><button id="record">● 跟读录音</button><button id="mine">听录音</button><button id="compare">原音 → 录音</button><button id="stop">停止</button></div>
+<div class="row" style="margin-top:10px"><button id="previousClip">听上次录音</button><button id="bothClips">上次 → 本次</button><button id="removeClips">清除本句录音</button></div>
 <p id="msg" role="status">点击原音精听，或开始 25 分钟引导课程。</p>
 </section>
 <aside><header><b>本段字幕</b><select id="mode" aria-label="字幕"><option>中英双语</option><option>仅英文</option><option>隐藏字幕</option></select></header><div id="list"></div></aside></div>
-<footer>每段 5 分钟，每轮 8 句。自由选句、循环或录音会暂停引导，点继续课程恢复。示范音为本机 Zira 合成。每句保留最近一次录音，刷新或关闭即清除。建议佩戴耳机。</footer>
-</main><script src="course.js"></script><script src="app.js"></script></html>
+<footer>每段 5 分钟，每轮 8 句。自由练习、跟读、对话会暂停引导。每句最多保留两次录音，刷新或关闭后清除。切换课程将离开当前页面，请先保存要保留的进度。建议戴耳机。<br>
+键盘操作　焦点在页面空白处时，按左右键切句，空格播放或停止，Esc 停止。可用 Tab 选择按钮。</footer>
+</main><script src="course.js"></script><script src="catalog.js"></script><script src="hotel-course.js"></script><script src="restaurant.js"></script><script src="study.js"></script><script src="app.js"></script></html>

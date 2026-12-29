@@ -2,7 +2,7 @@ import sys,subprocess,re,http.client,json,base64,io,wave,time
 from pathlib import Path
 from faster_whisper.audio import decode_audio
 from urllib.parse import urlsplit
-p=subprocess.Popen([sys.executable,"-X","utf8","-u","dialog.py"],stdout=subprocess.PIPE,text=True)
+p=subprocess.Popen([sys.executable,"-X","utf8","-u","dialog.py"],stdout=subprocess.PIPE,text=True,encoding="utf-8")
 try:
     for line in p.stdout:
         print(line.strip(),flush=True)
